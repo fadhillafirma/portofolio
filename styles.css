@@ -139,15 +139,17 @@ html.lenis, html.lenis body {
 .hero {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: 64px;
+  gap: 32px;
   padding: 120px max(24px, calc((100vw - 1200px) / 2)) 80px;
   background: var(--soft);
 }
 
 .hero-copy {
   max-width: 600px;
+  width: 100%;
+  min-width: 0;
 }
 
 .hero h1 {
@@ -168,24 +170,31 @@ html.lenis, html.lenis body {
 
 .hero-visual {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4/5;
-  background: var(--line);
-  overflow: hidden;
+  width: min(58vw, 760px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: transparent;
+  overflow: visible;
   animation: float 6s ease-in-out infinite alternate;
+  cursor: grab;
+  min-width: 0;
 }
 
-.hero-img {
+.hero-visual::after {
+  display: none;
+}
+
+.profile-photo {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  height: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: block;
+  margin: 0 auto;
   object-fit: cover;
-  object-position: center;
-  filter: grayscale(100%) contrast(1.1); /* Editorial B&W feel */
-  transition: filter 300ms ease;
-}
-
-.hero-img:hover {
-  filter: grayscale(0%);
+  aspect-ratio: 1;
 }
 
 .hero-actions {
@@ -505,7 +514,8 @@ html.lenis, html.lenis body {
 /* Responsive */
 @media (max-width: 992px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
     padding-top: 120px;
     gap: 48px;
   }
@@ -528,6 +538,25 @@ html.lenis, html.lenis body {
 }
 
 @media (max-width: 768px) {
+  .hero {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero-copy {
+    max-width: calc(100vw - 48px);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 40px);
+  }
+  .hero-text {
+    max-width: 30ch;
+  }
+  .hero-visual {
+    width: calc(100vw - 48px);
+  }
+  .model-canvas {
+    transform: scale(1.45);
+  }
   .section {
     padding: 64px max(20px, calc((100vw - 1200px) / 2));
   }
